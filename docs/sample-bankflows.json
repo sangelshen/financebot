@@ -1,0 +1,29 @@
+[
+  {
+    "id": "f-001",
+    "txnDate": "2026-04-02",
+    "period": "2026-04",
+    "direction": "out",
+    "amountCents": 10159,
+    "memo": "支付江苏诸华软件服务费",
+    "counterparty": "江苏诸华信息科技有限公司"
+  },
+  {
+    "id": "f-002",
+    "txnDate": "2026-04-15",
+    "period": "2026-04",
+    "direction": "out",
+    "amountCents": 50000,
+    "memo": "支付深圳云图技术服务费",
+    "counterparty": "深圳云图软件有限公司"
+  },
+  {
+    "id": "f-003",
+    "txnDate": "2026-05-05",
+    "period": "2026-05",
+    "direction": "out",
+    "amountCents": 5000,
+    "memo": "无票办公用品支出",
+    "counterparty": "文具店"
+  }
+]

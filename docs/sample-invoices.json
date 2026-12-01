@@ -1,0 +1,30 @@
+[
+  {
+    "number": "26322000002507008531",
+    "date": "2026-03-31",
+    "period": "2026-03",
+    "type": "vat_in",
+    "counterparty": "江苏诸华信息科技有限公司",
+    "amountCents": 10058,
+    "taxCents": 101,
+    "totalCents": 10159,
+    "category": "560202",
+    "items": [{ "cat": "信息技术服务", "name": "软件服务费" }],
+    "posted": true,
+    "isVoid": false
+  },
+  {
+    "number": "2695720000048329018",
+    "date": "2026-04-10",
+    "period": "2026-04",
+    "type": "vat_in",
+    "counterparty": "深圳云图软件有限公司",
+    "amountCents": 50000,
+    "taxCents": 0,
+    "totalCents": 50000,
+    "category": "560202",
+    "items": [{ "cat": "技术服务", "name": "技术服务费" }],
+    "posted": true,
+    "isVoid": false
+  }
+]
