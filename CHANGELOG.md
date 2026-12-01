@@ -9,3 +9,4 @@
 - P1-02 批次留痕：`parse-csv`、`list-batches`、`delete-batch`、原始行号
 - P1-03 申报数据准备：九项风险提示、Markdown 清单、规则版本文件
 - P1-04 库契约：exports、JSON Schema、错误码表、独立测试文件
+- 补齐法定报表行次模板：资产负债表 58 行 / 利润表 32 行 / 现金流量表 25 行
