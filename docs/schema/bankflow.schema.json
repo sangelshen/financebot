@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "bankFlow",
+  "type": "object",
+  "required": ["txnDate", "direction", "amountCents"],
+  "properties": {
+    "id": { "type": "string" }, "txnDate": { "type": "string" }, "period": { "type": "string" },
+    "direction": { "type": "string", "enum": ["in", "out"] },
+    "amountCents": { "type": "integer", "minimum": 0 },
+    "memo": { "type": "string" }, "counterparty": { "type": "string" },
+    "batchId": { "type": "integer" }, "batchRow": { "type": "integer", "minimum": 1 }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "financebot ledger",
+  "type": "object",
+  "required": ["settings", "opening", "vouchers"],
+  "properties": {
+    "settings": { "type": "object", "properties": { "companyName": { "type": "string" }, "taxNo": { "type": "string" }, "taxpayerType": { "type": "string", "enum": ["小规模纳税人", "一般纳税人"] } } },
+    "opening": { "type": "object", "properties": {
+      "source": { "type": "string", "enum": ["none", "manual", "carry", "derived"] },
+      "balances": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "期初余额，单位分，正借负贷" },
+      "pnl": { "type": "object" }, "yearRetained": { "type": "object" }, "apBalances": { "type": "object" }
+    } },
+    "vouchers": { "type": "array", "items": { "$ref": "voucher.schema.json" } },
+    "invoices": { "type": "array", "items": { "$ref": "invoice.schema.json" } },
+    "bankFlows": { "type": "array", "items": { "$ref": "bankflow.schema.json" } },
+    "batches": { "type": "array" },
+    "employees": { "type": "array" }
+  }
+}

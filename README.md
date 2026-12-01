@@ -41,10 +41,37 @@ node scripts/cli.js tax-adjust ledger.json --year 2026
 node scripts/cli.js tax-prepare ledger.json --year 2026 --quarter 3
 ```
 
+## P1 命令
+
+```bash
+# CSV 解析（保留批次与原始行号）
+node scripts/cli.js parse-csv --kind bankflows --file bank.csv --batch-id 1 -o parsed.json
+
+# 发票二次确认
+node scripts/cli.js tune-invoices ledger.json --list --period 2026-04
+node scripts/cli.js tune-invoices ledger.json --number 发票号 --category 560205
+node scripts/cli.js tune-invoices ledger.json --number 发票号 --employee 张三
+
+# 批次管理
+node scripts/cli.js list-batches ledger.json
+node scripts/cli.js delete-batch ledger.json --id 1
+```
+
 ## 库调用
 
 ```js
-const { autoPost, computeReports, selfCheck, taxAdjust } = require('financebot');
+const { autoPost, computeReports, selfCheck, taxAdjust, reconcile, taxPrepare } = require('financebot');
+const { CODES } = require('financebot/errors');
+```
+
+JSON Schema：`docs/schema/{ledger,voucher,invoice,bankflow}.schema.json`。
+
+## 版本与发布门禁
+
+```bash
+npm test
+npm run version-check
+npm run pack-check
 ```
 
 ## 数据单位

@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "voucher",
+  "type": "object",
+  "required": ["no", "date", "period", "entries"],
+  "properties": {
+    "no": { "type": "string" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "period": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+    "summary": { "type": "string" },
+    "entries": { "type": "array", "minItems": 2, "items": {
+      "type": "object", "required": ["accountCode", "debit", "credit"],
+      "properties": {
+        "accountCode": { "type": "string" },
+        "debit": { "type": "string", "pattern": "^\\d+\\.\\d{2}$" },
+        "credit": { "type": "string", "pattern": "^\\d+\\.\\d{2}$" },
+        "summary": { "type": "string" }
+      }
+    } },
+    "isClosing": { "type": "boolean" },
+    "source": { "type": "object", "properties": {
+      "kind": { "type": "string", "enum": ["invoice", "bankflow", "manual"] },
+      "origin": { "type": "string", "enum": ["auto", "manual"] },
+      "invoiceNumbers": { "type": "array", "items": { "type": "string" } },
+      "flowIds": { "type": "array", "items": { "type": "string" } },
+      "apSettlement": { "type": "boolean" },
+      "apLink": { "type": ["object", "null"], "properties": {
+        "invoiceNumber": { "type": ["string", "null"] },
+        "settledPeriod": { "type": ["string", "null"] },
+        "amountCents": { "type": "integer" }
+      } },
+      "confidence": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }
+    } }
+  }
+}
