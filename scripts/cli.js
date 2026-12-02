@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const FB = require('../lib/index.js');
 const { CODES } = require('../lib/errors.js');
+const P = require('../lib/parsers.js');
+const PDFP = require('../lib/pdf-parser.js');
 
 const HELP = `financebot — 本地小微企业记账引擎
 
@@ -19,6 +21,8 @@ const HELP = `financebot — 本地小微企业记账引擎
   tax-prepare     季度申报数据准备（Markdown + JSON，不出结论）
   reconcile       发票与流水对账
   parse-csv       CSV 解析（发票/流水，带批次留痕与原始行号）
+  parse-xlsx      XLSX 解析（发票清单/银行流水，中文表头语义识别）
+  parse-pdf       数电票/区块链票 PDF 解析（要素缺失进待核对）
   tune-invoices   发票二次确认（--list / --set-category / --set-employee）
   list-batches    列出上传批次
   delete-batch    删除批次（已挂凭证拒绝）
@@ -62,7 +66,7 @@ function parseCsvFile(file) {
 
 function loadLedgerSafe(f) { try { return readJson(f); } catch { return null; } }
 
-function main() {
+async function main() {
   const a = args(process.argv.slice(2));
   const cmd = a._[0];
   if (!cmd || a.help || cmd === '--help') { process.stdout.write(HELP); return; }
@@ -98,6 +102,27 @@ function main() {
     };
     writeJson(a.o || 'parsed.json', { batch, rows });
     console.log(`✓ 解析 ${rows.length} 行 → ${a.o || 'parsed.json'}（批次 ${batch.id}，原始行号已保留）`);
+    return;
+  }
+
+  if (cmd === 'parse-xlsx') {
+    const r = P.fromXlsx(a.file, String(a.kind || 'invoices'), {
+      batchId: a['batch-id'] || 1, sheet: a.sheet, period: a.period, accountName: a['account-name'],
+    });
+    writeJson(a.o || 'parsed.json', r);
+    console.log(`✓ XLSX 解析 ${r.batch.totalCount} 行（工作表 ${r.sheetName}，批次 ${r.batch.id}），待核对 ${r.needsReview.length} 行 → ${a.o || 'parsed.json'}`);
+    if (r.needsReview.length) process.exitCode = 2;
+    return;
+  }
+
+  if (cmd === 'parse-pdf') {
+    const r = await PDFP.fromPdf(a.file, { taxNo: a['tax-no'], batchId: a['batch-id'] || 1, period: a.period });
+    writeJson(a.o || 'parsed.json', r);
+    console.log(`✓ PDF 解析 ${r.batch.totalCount} 页（批次 ${r.batch.id}），待核对 ${r.needsReview.length} 项 → ${a.o || 'parsed.json'}`);
+    if (r.needsReview.length) {
+      for (const n of r.needsReview.slice(0, 8)) console.log(` 第 ${n.batchRow} 页：${n.reason}`);
+      process.exitCode = 2;
+    }
     return;
   }
 
@@ -225,8 +250,8 @@ function main() {
   throw new Error(`未知命令：${cmd}`);
 }
 
-try { main(); } catch (e) {
+main().catch(e => {
   const hit = Object.values(CODES).find(x => e.message.includes(x.message));
   console.error(`✗ ${hit ? hit.code : 'E_UNKNOWN'}: ${e.message}`);
   process.exit(1);
-}
+});

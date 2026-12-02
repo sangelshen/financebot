@@ -1,6 +1,6 @@
 {
   "name": "financebot",
-  "version": "0.1.8",
+  "version": "0.2.0",
   "description": "Local-first, zero-install bookkeeping engine for Chinese small businesses",
   "main": "lib/index.js",
   "bin": {
@@ -11,6 +11,9 @@
     "./engine": "./lib/engine.js",
     "./rules": "./lib/deduction-rules.js",
     "./errors": "./lib/errors.js",
+    "./parsers": "./lib/parsers.js",
+    "./xlsx": "./lib/xlsx-reader.js",
+    "./pdf": "./lib/pdf-parser.js",
     "./schema/*": "./docs/schema/*"
   },
   "engines": {
@@ -24,5 +27,5 @@
   },
   "license": "MIT",
   "keywords": ["bookkeeping", "accounting", "invoice", "tax", "china", "offline"],
-  "files": ["lib", "scripts", "docs", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md"]
+  "files": ["lib", "scripts", "docs", "vendor", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md"]
 }

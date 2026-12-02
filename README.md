@@ -41,9 +41,16 @@ node scripts/cli.js tax-adjust ledger.json --year 2026
 node scripts/cli.js tax-prepare ledger.json --year 2026 --quarter 3
 ```
 
-## P1 命令
+## 解析命令
 
 ```bash
+# XLSX 发票清单 / 银行流水（纯 Node OOXML 解析）
+node scripts/cli.js parse-xlsx --kind invoices --file docs/fixtures/sample-invoices.xlsx --batch-id 1 -o invoices.json
+node scripts/cli.js parse-xlsx --kind bankflows --file docs/fixtures/sample-bankflows.xlsx --batch-id 2 -o bankflows.json
+
+# 数电票 / 区块链票 PDF
+node scripts/cli.js parse-pdf --file invoice.pdf --tax-no 本公司税号 --batch-id 3 -o pdf-invoices.json
+
 # CSV 解析（保留批次与原始行号）
 node scripts/cli.js parse-csv --kind bankflows --file bank.csv --batch-id 1 -o parsed.json
 
@@ -87,4 +94,11 @@ npm run pack-check
 
 ## 许可
 
-MIT（见 LICENSE）。第三方依赖：无。
+MIT（见 LICENSE）。核心运行时零 npm 依赖。
+
+PDF 解析使用随包分发的 pdf.js 与字体/CMap：
+- pdf.js：Apache-2.0（`vendor/LICENSE-PDFJS`）
+- Foxit/PDFium 字体：BSD 风格（`vendor/LICENSE-FOXIT`）
+- Liberation 字体：SIL OFL 风格（`vendor/LICENSE-LIBERATION`）
+
+`vendor/pdf.mjs`、`pdf.worker.mjs` 文件名及 CMap/字体不可裁剪或改名，否则数电票关键字段会丢失。
